@@ -1,0 +1,39 @@
+name: Package Firefox Extension
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create Firefox extension zip
+        run: |
+          cd firefox-extension
+          zip -r ../frost-guard-firefox-extension.zip . -x '*.DS_Store'
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frost-guard-firefox-extension
+          path: frost-guard-firefox-extension.zip
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: firefox-nightly-${{ github.run_number }}
+          name: FROST Guard Firefox nightly build #${{ github.run_number }}
+          prerelease: true
+          body: Automated nightly build generated from the latest main push.
+          files: frost-guard-firefox-extension.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

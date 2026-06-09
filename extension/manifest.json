@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "FROST Guard",
+  "version": "0.1.0",
+  "description": "Defensive MV3 extension that reduces exposure to OPFS-based side-channel attempts.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "frost-guard-firefox@halencarjunior"
+    }
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "FROST Guard",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content-script.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "injected.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "remove-coop-coep",
+        "enabled": false,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

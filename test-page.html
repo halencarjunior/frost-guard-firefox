@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FROST Guard - Test Page</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #0f172a;
+        --bg-soft: #111827;
+        --card: rgba(255, 255, 255, 0.9);
+        --card-strong: #ffffff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --line: #dbe4f0;
+        --accent: #0ea5e9;
+        --accent-2: #14b8a6;
+        --danger: #dc2626;
+        --warning: #b45309;
+        --success: #15803d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(14, 165, 233, 0.14), transparent 28%),
+          radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 24%),
+          linear-gradient(180deg, #eff6ff 0%, #f8fafc 34%, #eef2ff 100%);
+      }
+
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 18px 48px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero,
+      .card,
+      .status {
+        background: var(--card);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 20px;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(10px);
+      }
+
+      .hero {
+        padding: 22px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .eyebrow {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(28px, 4vw, 46px);
+        line-height: 1.05;
+        max-width: 15ch;
+      }
+
+      .hero p {
+        max-width: 78ch;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .span-6 {
+        grid-column: span 6;
+      }
+
+      .span-8 {
+        grid-column: span 8;
+      }
+
+      .span-4 {
+        grid-column: span 4;
+      }
+
+      .span-12 {
+        grid-column: span 12;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+      }
+
+      button {
+        cursor: pointer;
+        padding: 10px 14px;
+        background: white;
+        transition: transform 0.08s ease, box-shadow 0.12s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      }
+
+      .primary {
+        background: linear-gradient(180deg, var(--accent), #0284c7);
+        color: white;
+        border-color: transparent;
+      }
+
+      .teal {
+        background: linear-gradient(180deg, var(--accent-2), #0f766e);
+        color: white;
+        border-color: transparent;
+      }
+
+      .danger {
+        color: var(--danger);
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .status {
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .status strong {
+        display: block;
+        font-size: 18px;
+      }
+
+      .status .pill {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+        margin: 10px 0 14px;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        background: white;
+      }
+
+      .result {
+        display: grid;
+        gap: 10px;
+      }
+
+      .result-item {
+        background: var(--card-strong);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+
+      .result-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .log {
+        min-height: 300px;
+        max-height: 420px;
+        overflow: auto;
+        background: #0b1220;
+        color: #dbeafe;
+        border-radius: 16px;
+        padding: 14px;
+        font: 12px/1.5 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        white-space: pre-wrap;
+      }
+
+      .note {
+        border-left: 4px solid var(--warning);
+        background: #fffbeb;
+        color: #854d0e;
+        padding: 12px 14px;
+        border-radius: 12px;
+      }
+
+      .footer {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .span-6,
+        .span-8,
+        .span-4 {
+          grid-column: span 12;
+        }
+
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">FROST Guard Test Bench</p>
+        <h1>Validate the extension with a test page focused on OPFS and timers</h1>
+        <p>
+          Use this page to confirm whether the extension is blocking OPFS outside the allowlist,
+          reducing the precision of <code>performance.now()</code>, and recording events in the popup.
+          For reliable OPFS testing, open this page from <code>http://localhost</code> or an
+          equivalent secure local origin.
+        </p>
+        <div class="toolbar">
+          <button id="runAll" class="primary">Run all</button>
+          <button id="opfsBtn" class="teal">Test OPFS</button>
+          <button id="timerBtn">Test timers</button>
+          <button id="workerBtn">Test Worker</button>
+          <button id="sharedWorkerBtn">Test SharedWorker</button>
+          <button id="clearBtn" class="danger">Clear log</button>
+        </div>
+      </section>
+
+      <section class="status">
+        <div>
+          <span class="pill">Origin</span>
+          <strong id="originLabel">-</strong>
+        </div>
+        <div>
+          <span class="pill">OPFS</span>
+          <strong id="opfsStatus">Waiting for test</strong>
+        </div>
+        <div>
+          <span class="pill">Timers</span>
+          <strong id="timerStatus">Waiting for test</strong>
+        </div>
+        <div>
+          <span class="pill">Workers</span>
+          <strong id="workerStatus">Waiting for test</strong>
+        </div>
+      </section>
+
+      <div class="grid">
+        <section class="card span-6">
+          <h2>Test configuration</h2>
+          <p class="muted">Adjust the load to observe how the extension behaves.</p>
+
+          <div class="field">
+            <label for="samples">Timer samples</label>
+            <input id="samples" type="number" min="50" max="50000" step="50" value="5000" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="workerCount">Workers</label>
+              <input id="workerCount" type="number" min="1" max="100" step="1" value="10" />
+            </div>
+            <div class="field">
+              <label for="opfsLoops">OPFS loops</label>
+              <input id="opfsLoops" type="number" min="1" max="200" step="1" value="5" />
+            </div>
+            <div class="field">
+              <label for="delayMs">Delay between tests (ms)</label>
+              <input id="delayMs" type="number" min="0" max="5000" step="10" value="150" />
+            </div>
+          </div>
+
+          <div class="note">
+            Tip: in <strong>strict</strong> or <strong>balanced</strong> mode, sites outside the
+            allowlist should fail at <code>navigator.storage.getDirectory()</code> with
+            <code>SecurityError</code>.
+          </div>
+        </section>
+
+        <section class="card span-6">
+          <h2>Summary</h2>
+          <div class="result" id="summary">
+            <div class="result-item">
+              <strong>Timer precision</strong>
+              <span class="muted">No data yet.</span>
+            </div>
+            <div class="result-item">
+              <strong>OPFS result</strong>
+              <span class="muted">No data yet.</span>
+            </div>
+            <div class="result-item">
+              <strong>Worker result</strong>
+              <span class="muted">No data yet.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card span-12">
+          <h2>Execution log</h2>
+          <p class="muted">The tests below help you observe blocks, latency, and timer granularity.</p>
+          <div id="log" class="log" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <p class="footer">
+        If this page is opened from <code>file://</code>, OPFS may not be available. For a more
+        faithful test, serve the folder with a simple local server.
+      </p>
+    </main>
+
+    <script>
+      const els = {
+        originLabel: document.getElementById("originLabel"),
+        opfsStatus: document.getElementById("opfsStatus"),
+        timerStatus: document.getElementById("timerStatus"),
+        workerStatus: document.getElementById("workerStatus"),
+        samples: document.getElementById("samples"),
+        workerCount: document.getElementById("workerCount"),
+        opfsLoops: document.getElementById("opfsLoops"),
+        delayMs: document.getElementById("delayMs"),
+        log: document.getElementById("log"),
+        summary: document.getElementById("summary"),
+        runAll: document.getElementById("runAll"),
+        opfsBtn: document.getElementById("opfsBtn"),
+        timerBtn: document.getElementById("timerBtn"),
+        workerBtn: document.getElementById("workerBtn"),
+        sharedWorkerBtn: document.getElementById("sharedWorkerBtn"),
+        clearBtn: document.getElementById("clearBtn")
+      };
+
+      function now() {
+        return performance.now();
+      }
+
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      function logLine(message) {
+        const stamp = new Date().toLocaleTimeString();
+        els.log.textContent += `[${stamp}] ${message}\n`;
+        els.log.scrollTop = els.log.scrollHeight;
+      }
+
+      function setSummary(index, title, value, tone) {
+        const item = els.summary.children[index];
+        if (!item) {
+          return;
+        }
+        item.innerHTML = `<strong>${title}</strong><span class="muted">${value}</span>`;
+        if (tone === "danger") {
+          item.style.borderColor = "#fecaca";
+          item.style.background = "#fff1f2";
+        } else if (tone === "success") {
+          item.style.borderColor = "#bbf7d0";
+          item.style.background = "#f0fdf4";
+        } else {
+          item.style.borderColor = "";
+          item.style.background = "";
+        }
+      }
+
+      async function testOpfs() {
+        const loops = Math.max(1, Number(els.opfsLoops.value) || 1);
+        logLine(`Starting OPFS test with ${loops} attempt(s).`);
+
+        const results = [];
+
+        for (let i = 0; i < loops; i += 1) {
+          const started = now();
+          try {
+            if (!navigator.storage || typeof navigator.storage.getDirectory !== "function") {
+              throw new Error("navigator.storage.getDirectory is unavailable in this context");
+            }
+            await navigator.storage.getDirectory();
+            const duration = now() - started;
+            results.push({ ok: true, duration });
+            logLine(`OPFS ${i + 1}/${loops}: allowed in ${duration.toFixed(3)} ms`);
+          } catch (error) {
+            const duration = now() - started;
+            results.push({ ok: false, duration, error });
+            logLine(`OPFS ${i + 1}/${loops}: blocked with ${error.name || "Error"} - ${error.message}`);
+          }
+        }
+
+        const allowed = results.filter((item) => item.ok).length;
+        const blocked = results.length - allowed;
+        const avg = results.reduce((sum, item) => sum + item.duration, 0) / results.length;
+        els.opfsStatus.textContent = blocked > 0
+          ? `Blocked ${blocked}x`
+          : allowed > 0
+            ? `Allowed ${allowed}x`
+            : "No result";
+        setSummary(1, "OPFS result", `${allowed} allowed, ${blocked} blocked, average ${avg.toFixed(3)} ms`, blocked > 0 ? "danger" : "success");
+        return results;
+      }
+
+      function analyzeTimerSamples(samples) {
+        const deltas = [];
+        for (let i = 1; i < samples.length; i += 1) {
+          deltas.push(samples[i] - samples[i - 1]);
+        }
+        const min = deltas.length ? Math.min(...deltas) : 0;
+        const max = deltas.length ? Math.max(...deltas) : 0;
+        const zeroes = deltas.filter((delta) => delta === 0).length;
+        const buckets = new Map();
+        for (const delta of deltas) {
+          const key = delta.toFixed(3);
+          buckets.set(key, (buckets.get(key) || 0) + 1);
+        }
+        const topBuckets = [...buckets.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([delta, count]) => `${delta}ms x${count}`)
+          .join(", ");
+        return { min, max, zeroes, topBuckets };
+      }
+
+      async function testTimers() {
+        const count = Math.max(50, Number(els.samples.value) || 5000);
+        logLine(`Starting timer test with ${count} samples.`);
+
+        const samples = new Array(count);
+        for (let i = 0; i < count; i += 1) {
+          samples[i] = performance.now();
+        }
+
+        const stats = analyzeTimerSamples(samples);
+        const roundedExample = samples.slice(0, 8).map((value) => value.toFixed(3)).join(", ");
+        logLine(`Timer samples: ${roundedExample}${samples.length > 8 ? ", ..." : ""}`);
+        logLine(`Timer deltas: min=${stats.min.toFixed(3)}ms max=${stats.max.toFixed(3)}ms zeroes=${stats.zeroes}`);
+        if (stats.topBuckets) {
+          logLine(`Most frequent buckets: ${stats.topBuckets}`);
+        }
+
+        els.timerStatus.textContent = `min ${stats.min.toFixed(3)} ms`;
+        setSummary(0, "Timer precision", `Min delta ${stats.min.toFixed(3)} ms, max delta ${stats.max.toFixed(3)} ms, zeroes ${stats.zeroes}`, "success");
+        return stats;
+      }
+
+      async function testWorker() {
+        const count = Math.max(1, Number(els.workerCount.value) || 1);
+        logLine(`Starting Worker test with ${count} worker(s).`);
+
+        const workers = [];
+        let success = 0;
+        let failure = 0;
+
+        for (let i = 0; i < count; i += 1) {
+          try {
+            const workerSource = `
+              self.onmessage = function () {
+                postMessage({ ok: true, ts: Date.now() });
+              };
+            `;
+            const blob = new Blob([workerSource], { type: "text/javascript" });
+            const url = URL.createObjectURL(blob);
+            const worker = new Worker(url);
+            URL.revokeObjectURL(url);
+
+            const result = await new Promise((resolve, reject) => {
+              worker.onmessage = (event) => resolve(event.data);
+              worker.onerror = reject;
+              worker.postMessage({ ping: true });
+            });
+
+            workers.push(worker);
+            success += 1;
+            logLine(`Worker ${i + 1}/${count}: ok (${JSON.stringify(result)})`);
+          } catch (error) {
+            failure += 1;
+            logLine(`Worker ${i + 1}/${count}: failed with ${error.name || "Error"} - ${error.message}`);
+          }
+        }
+
+        for (const worker of workers) {
+          worker.terminate();
+        }
+
+        els.workerStatus.textContent = failure > 0 ? `Failed ${failure}x` : `OK ${success}x`;
+        setSummary(2, "Worker result", `${success} ok, ${failure} failed`, failure > 0 ? "danger" : "success");
+        return { success, failure };
+      }
+
+      async function testSharedWorker() {
+        logLine("Starting SharedWorker test.");
+        if (typeof SharedWorker !== "function") {
+          els.workerStatus.textContent = "SharedWorker unavailable";
+          logLine("SharedWorker is not supported in this browser/context.");
+          return { ok: false, reason: "unsupported" };
+        }
+
+        try {
+          const source = `
+            onconnect = function (event) {
+              const port = event.ports[0];
+              port.onmessage = function () {
+                port.postMessage({ ok: true, ts: Date.now() });
+              };
+              port.start();
+            };
+          `;
+          const blob = new Blob([source], { type: "text/javascript" });
+          const url = URL.createObjectURL(blob);
+          const sharedWorker = new SharedWorker(url);
+          URL.revokeObjectURL(url);
+
+          const result = await new Promise((resolve, reject) => {
+            sharedWorker.port.onmessage = (event) => resolve(event.data);
+            sharedWorker.port.onerror = reject;
+            sharedWorker.port.start();
+            sharedWorker.port.postMessage({ ping: true });
+          });
+
+          sharedWorker.port.close();
+          logLine(`SharedWorker: ok (${JSON.stringify(result)})`);
+          setSummary(2, "Worker result", "SharedWorker responded correctly", "success");
+          return { ok: true, result };
+        } catch (error) {
+          logLine(`SharedWorker: failed with ${error.name || "Error"} - ${error.message}`);
+          setSummary(2, "Worker result", `SharedWorker failed: ${error.name || "Error"}`, "danger");
+          return { ok: false, error };
+        }
+      }
+
+      async function runAll() {
+        els.runAll.disabled = true;
+        try {
+          await testOpfs();
+          await sleep(Math.max(0, Number(els.delayMs.value) || 0));
+          await testTimers();
+          await sleep(Math.max(0, Number(els.delayMs.value) || 0));
+          await testWorker();
+          await sleep(Math.max(0, Number(els.delayMs.value) || 0));
+          await testSharedWorker();
+        } finally {
+          els.runAll.disabled = false;
+        }
+      }
+
+      function clearLog() {
+        els.log.textContent = "";
+        els.opfsStatus.textContent = "Waiting for test";
+        els.timerStatus.textContent = "Waiting for test";
+        els.workerStatus.textContent = "Waiting for test";
+        els.summary.innerHTML = `
+          <div class="result-item">
+            <strong>Timer precision</strong>
+            <span class="muted">No data yet.</span>
+          </div>
+          <div class="result-item">
+            <strong>OPFS result</strong>
+            <span class="muted">No data yet.</span>
+          </div>
+          <div class="result-item">
+            <strong>Worker result</strong>
+            <span class="muted">No data yet.</span>
+          </div>
+        `;
+      }
+
+      els.originLabel.textContent = location.origin;
+      logLine(`Page loaded at ${location.href}`);
+      logLine(`Current origin: ${location.origin}`);
+      logLine(`OPFS available: ${!!(navigator.storage && navigator.storage.getDirectory)}`);
+
+      els.runAll.addEventListener("click", runAll);
+      els.opfsBtn.addEventListener("click", testOpfs);
+      els.timerBtn.addEventListener("click", testTimers);
+      els.workerBtn.addEventListener("click", testWorker);
+      els.sharedWorkerBtn.addEventListener("click", testSharedWorker);
+      els.clearBtn.addEventListener("click", clearLog);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FROST Guard Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <p class="eyebrow">FROST Guard</p>
+          <h1>Allowlist and logs</h1>
+        </div>
+        <p class="description">
+          Manage trusted origins, review recent events, and clear stored logs.
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Allowlist</h2>
+          <button id="clearLogs" class="ghost">Clear logs</button>
+        </div>
+        <ul id="allowlist" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Recent events</h2>
+          <button id="refresh" class="ghost">Refresh</button>
+        </div>
+        <ul id="events" class="list"></ul>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

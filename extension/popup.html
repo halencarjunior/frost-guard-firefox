@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FROST Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">FROST Guard</p>
+          <h1>Defensive OPFS mitigation</h1>
+        </div>
+        <p class="warning">
+          This extension reduces attack surface, but it does not fully fix SSD-based side channels.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="kv">
+          <span>Current origin</span>
+          <strong id="currentOrigin">Loading...</strong>
+        </div>
+        <div class="kv">
+          <span>Mode</span>
+          <strong id="currentMode">Loading...</strong>
+        </div>
+
+        <label class="field">
+          <span>Mode selector</span>
+          <select id="modeSelect">
+            <option value="strict">Strict</option>
+            <option value="balanced">Balanced</option>
+            <option value="monitor">Monitor</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button id="allowlistToggle" class="primary">Loading...</button>
+          <button id="openOptions" class="secondary">Open options</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="kv">
+          <span>OPFS attempts on this origin</span>
+          <strong id="opfsCount">0</strong>
+        </div>
+        <div class="kv">
+          <span>Allowlisted</span>
+          <strong id="allowlistedState">Unknown</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Latest events</h2>
+          <button id="refresh" class="ghost">Refresh</button>
+        </div>
+        <ul id="events" class="events"></ul>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
