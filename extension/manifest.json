@@ -18,7 +18,10 @@
     "<all_urls>"
   ],
   "background": {
-    "service_worker": "background.js"
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
   },
   "action": {
     "default_title": "FROST Guard",

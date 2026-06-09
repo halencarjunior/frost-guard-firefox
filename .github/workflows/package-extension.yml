@@ -18,7 +18,7 @@ jobs:
 
       - name: Create Firefox extension zip
         run: |
-          cd firefox-extension
+          cd extension
           zip -r ../frost-guard-firefox-extension.zip . -x '*.DS_Store'
 
       - name: Upload package artifact

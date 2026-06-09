@@ -15,11 +15,11 @@ This folder contains the Firefox-oriented build of FROST Guard.
 1. Open `about:debugging`
 2. Click `This Firefox`
 3. Click `Load Temporary Add-on`
-4. Select `manifest.json` from this `firefox-extension/` folder
+4. Select `manifest.json` from this `extension/` folder
 
 ## Testing
 
-Use the shared `test-page.html` at the repository root, or serve this folder locally and open a page that calls `navigator.storage.getDirectory()`.
+Use the shared `test-page.html` at the repository root, or serve this repository locally and open a page that calls `navigator.storage.getDirectory()`.
 
 ## Notes
 
